@@ -432,7 +432,7 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
     border-radius: var(--ef-dash-radius-small) !important;
     margin: 0.125em 0.25em;
     padding: 0.6em 1em !important;
-    min-height: 3em !important;
+    min-height: 3.5em !important;
     color: var(--ef-dash-text) !important;
     font-size: 0.9rem;
     transition: background-color 0.1s;
