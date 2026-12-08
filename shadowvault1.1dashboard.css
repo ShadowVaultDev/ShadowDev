@@ -422,11 +422,6 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
     right: 0.5em !important;
 }
 
-/* Dropdown menu (open) */
-.MuiPopover-paper .MuiList-root {
-    padding: .5em !important;
-    min-width: 14em;
-}
 
 .MuiButtonBase-root.MuiMenuItem-root {
     border-radius: var(--ef-dash-radius-small) !important;
@@ -456,6 +451,7 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
 .MuiButtonBase-root.MuiMenuItem-root.Mui-selected:hover {
     background-color: var(--ef-dash-accent-hover) !important;
 }   
+
 .MuiPopover-paper .MuiList-root.MuiList-root {
     padding: 0.625em !important;
 }
