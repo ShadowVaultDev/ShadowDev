@@ -407,78 +407,55 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
 
 /* ── 8. INPUTS & FORMS ── */
 
-/* Filled inputs */
-.MuiInputBase-root.MuiFilledInput-root {
-    background-color: var(--ef-dash-selector-bg) !important;
-    border: var(--ef-dash-default-border) !important;
-    border-radius: var(--ef-dash-radius-small) !important;
-    transition: border-color 0.125s, box-shadow 0.125s;
-}
-
-.MuiInputBase-root.MuiFilledInput-root::before,
-.MuiInputBase-root.MuiFilledInput-root::after {
-    border-bottom: 0 !important;
-}
-
-.MuiInputBase-root.MuiFilledInput-root:hover {
-    background-color: var(--ef-dash-selector-bg) !important;
-    border-color: var(--ef-dash-text-dim) !important;
-}
-
-.MuiInputBase-root.MuiFilledInput-root.Mui-focused {
-    border-color: var(--ef-dash-highlight) !important;
-    box-shadow: 0 0 0 1px var(--ef-dash-highlight) !important;
-    background-color: var(--ef-dash-table-body) !important;
-}
-
-/* Outlined inputs */
-.MuiInputBase-root.MuiOutlinedInput-root {
-    border-radius: var(--ef-dash-radius-small) !important;
-}
-
-.MuiInputBase-root.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
-    border-color: var(--ef-dash-border) !important;
-}
-
-.MuiInputBase-root.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
-    border-color: var(--ef-dash-text-dim) !important;
-}
-
-.MuiInputBase-root.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-    border-color: var(--ef-dash-highlight) !important;
-}
-
-/* Select / dropdown */
+/* Select / dropdown (closed) */
 .MuiSelect-select {
     background-color: var(--ef-dash-selector-bg) !important;
     border: var(--ef-dash-default-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
     color: var(--ef-dash-text) !important;
-    padding: 0.5em 0.75em !important;
+    padding: 0.75em 2.5em 0.75em 0.75em !important;
 }
 
-.MuiSelect-select:focus {
-    border-color: var(--ef-dash-highlight) !important;
-    box-shadow: 0 0 0 1px var(--ef-dash-highlight) !important;
+/* Select arrow (right side) */
+.MuiSelect-icon {
+    color: var(--ef-dash-text-dim) !important;
+    right: 0.5em !important;
 }
 
-/* Labels */
-.MuiFormLabel-root.MuiInputLabel-root {
+/* Dropdown menu (open) */
+.MuiPopover-paper .MuiList-root {
+    padding: 0.375em !important;
+    min-width: 12em;
+}
+
+.MuiButtonBase-root.MuiMenuItem-root {
+    border-radius: var(--ef-dash-radius-small) !important;
+    margin: 0.125em 0.25em;
+    padding: 0.6em 1em !important;
+    min-height: 2.75em !important;
     color: var(--ef-dash-text) !important;
+    font-size: 0.9rem;
+    transition: background-color 0.1s;
 }
 
-.MuiFormLabel-root.MuiInputLabel-root.Mui-focused {
+.MuiButtonBase-root.MuiMenuItem-root .MuiTypography-root {
+    padding: 0 !important;
+    line-height: 1.4 !important;
+}
+
+.MuiButtonBase-root.MuiMenuItem-root:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-.MuiFormHelperText-root {
-    color: var(--ef-dash-text-dim) !important;
+.MuiButtonBase-root.MuiMenuItem-root.Mui-selected {
+    background-color: var(--ef-dash-accent) !important;
+    color: #fff !important;
 }
 
-/* Textarea */
-.MuiTextareaAutosize {
-    font-family: "Consolas", "Monaco", monospace !important;
-}
+.MuiButtonBase-root.MuiMenuItem-root.Mui-selected:hover {
+    background-color: var(--ef-dash-accent-hover) !important;
+}   
 
 /* ── 9. CHECKBOXES, RADIOS, SWITCHES ── */
 .MuiButtonBase-root.MuiCheckbox-root.Mui-checked,
