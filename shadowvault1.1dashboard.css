@@ -413,7 +413,7 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
     border: var(--ef-dash-default-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
     color: var(--ef-dash-text) !important;
-    padding: 0.75em 2.5em 0.75em 0.75em !important;
+    padding: 0.85em 2.5em 0.85em 0.85em !important;
 }
 
 /* Select arrow (right side) */
@@ -424,15 +424,15 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
 
 /* Dropdown menu (open) */
 .MuiPopover-paper .MuiList-root {
-    padding: 1em !important;
-    min-width: 12em;
+    padding: .5em !important;
+    min-width: 14em;
 }
 
 .MuiButtonBase-root.MuiMenuItem-root {
     border-radius: var(--ef-dash-radius-small) !important;
-    margin: 0.125em 0.25em;
-    padding: 0.6em 1em !important;
-    min-height: 3em !important;
+    margin: 0.25em 0.375em;
+    padding: 0.75em 1.25em !important;
+    min-height: 3.25em !important;
     color: var(--ef-dash-text) !important;
     font-size: 0.9rem;
     transition: background-color 0.1s;
@@ -440,7 +440,7 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
 
 .MuiButtonBase-root.MuiMenuItem-root .MuiTypography-root {
     padding: 0 !important;
-    line-height: 1.4 !important;
+    line-height: 1.5 !important;
 }
 
 .MuiButtonBase-root.MuiMenuItem-root:hover {
