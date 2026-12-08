@@ -1,0 +1,1192 @@
+/* ══════════════════════════════════════════════════════════════════════════
+ * ElegantFin Dashboard Theme — Jellyfin 12.4
+ * Inject via: JS Injector plugin → target "#/dashboard*"
+ * Or: server-side <link> injection in jellyfin-web/index.html
+ * License: GPL-2.0
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+/* ── 1. TOKENS (dashboard-scoped) ── */
+:root {
+    --ef-dash-bg-darker: #111827;
+    --ef-dash-bg-lighter: #1d2635;
+    --ef-dash-bg-gradient: linear-gradient(0deg, var(--ef-dash-bg-darker) 35%, var(--ef-dash-bg-lighter));
+    --ef-dash-header: rgba(30, 40, 54, 0.8);
+    --ef-dash-drawer: rgba(30, 40, 54, 0.9);
+    --ef-dash-border: hsl(214, 13%, 32%);
+    --ef-dash-border-dark: hsl(214, 13%, 22%);
+    --ef-dash-border-light: hsla(0, 0%, 100%, 0.2);
+    --ef-dash-border-width: 0.06em;
+    --ef-dash-border-double: 0.12em;
+    --ef-dash-default-border: var(--ef-dash-border-width) solid var(--ef-dash-border);
+    --ef-dash-default-lighter-border: var(--ef-dash-border-width) solid var(--ef-dash-border-light);
+
+    --ef-dash-text: rgb(209, 213, 219);
+    --ef-dash-text-dim: rgb(156, 163, 175);
+    --ef-dash-text-full: #fff;
+    --ef-dash-text-zero: #000;
+
+    --ef-dash-accent: hsl(243, 75%, 62%);
+    --ef-dash-accent-hover: rgb(117, 111, 226);
+    --ef-dash-accent-semi: rgba(255, 255, 255, 0.125);
+
+    --ef-dash-btn-submit-bg: rgb(61, 54, 178);
+    --ef-dash-btn-submit-border: rgb(117, 111, 226);
+    --ef-dash-btn-delete-bg: rgb(169, 29, 29);
+    --ef-dash-btn-delete-border: rgb(217, 84, 84);
+    --ef-dash-checkbox-checked: rgb(79, 70, 229);
+    --ef-dash-highlight: rgb(37, 99, 235);
+
+    --ef-dash-selector-bg: hsl(217, 19%, 27%);
+    --ef-dash-selector-bg-alpha: hsla(217, 19%, 27%, 0.5);
+    --ef-dash-table-body: rgb(31, 41, 55);
+    --ef-dash-divider: rgba(255, 255, 255, 0.05);
+
+    --ef-dash-radius-large: 1em;
+    --ef-dash-radius-small: 0.5em;
+    --ef-dash-radius-smaller: 0.375em;
+
+    --ef-dash-shadow: 0.1em 0.1em 0.15em hsla(0, 0%, 0%, 0.3);
+    --ef-dash-card-shadow: 0 1px 6px 0px hsla(0, 0%, 0%, 0.3);
+
+    --ef-dash-blur-sm: blur(2px);
+    --ef-dash-blur: blur(5px);
+    --ef-dash-blur-lg: blur(10px);
+    --ef-dash-blur-xl: blur(20px);
+
+    --ef-dash-appbar-height: 48px;
+    --ef-dash-drawer-width: 240px;
+}
+
+/* ── 2. MUI PALETTE BRIDGE (dashboard) ── */
+:root[data-theme] {
+    --jf-palette-background-default: var(--ef-dash-bg-darker);
+    --jf-palette-background-defaultChannel: 17 24 39;
+    --jf-palette-background-paper: var(--ef-dash-selector-bg);
+    --jf-palette-background-paperChannel: 56 66 82;
+
+    --jf-palette-AppBar-defaultBg: var(--ef-dash-header);
+    --jf-palette-AppBar-darkBg: var(--ef-dash-header);
+
+    --jf-palette-text-primary: var(--ef-dash-text);
+    --jf-palette-text-primaryChannel: 209 213 219;
+    --jf-palette-text-secondary: var(--ef-dash-text-dim);
+    --jf-palette-text-secondaryChannel: 156 163 175;
+    --jf-palette-text-disabled: rgba(209, 213, 219, 0.5);
+    --jf-palette-common-white: #fff;
+    --jf-palette-common-whiteChannel: 255 255 255;
+
+    --jf-palette-primary-main: var(--ef-dash-accent);
+    --jf-palette-primary-mainChannel: 93 85 231;
+    --jf-palette-primary-light: var(--ef-dash-accent-hover);
+    --jf-palette-primary-lightChannel: 117 111 226;
+    --jf-palette-primary-dark: var(--ef-dash-btn-submit-bg);
+    --jf-palette-primary-darkChannel: 61 54 178;
+    --jf-palette-primary-contrastText: #fff;
+    --jf-palette-primary-contrastTextChannel: 255 255 255;
+
+    --jf-palette-secondary-main: var(--ef-dash-accent);
+    --jf-palette-secondary-mainChannel: 93 85 231;
+    --jf-palette-secondary-contrastText: #fff;
+
+    --jf-palette-error-main: var(--ef-dash-btn-delete-bg);
+    --jf-palette-error-mainChannel: 169 29 29;
+    --jf-palette-error-light: var(--ef-dash-btn-delete-border);
+    --jf-palette-error-lightChannel: 217 84 84;
+    --jf-palette-error-contrastText: #fff;
+    --jf-palette-error-contrastTextChannel: 255 255 255;
+
+    --jf-palette-divider: var(--ef-dash-divider);
+    --jf-palette-dividerChannel: 255 255 255;
+    --jf-palette-action-hover: var(--ef-dash-accent-semi);
+    --jf-palette-action-selected: var(--ef-dash-accent-semi);
+    --jf-palette-action-focus: var(--ef-dash-accent-semi);
+
+    --jf-shape-borderRadius: var(--ef-dash-radius-large);
+
+    color-scheme: dark;
+}
+
+/* ── 3. GLOBAL ── */
+html,
+body {
+    font-family: "Inter", sans-serif !important;
+    font-optical-sizing: auto;
+    font-weight: 425;
+    background: var(--ef-dash-bg-gradient) !important;
+    color: var(--ef-dash-text) !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--ef-dash-accent-hover);
+}
+
+a {
+    color: var(--ef-dash-accent);
+}
+
+a:hover {
+    color: var(--ef-dash-accent-hover);
+}
+
+/* ── 4. APP BAR ── */
+.dashboard-appBar,
+.dashboard-appBar .MuiAppBar-root {
+    background: var(--ef-dash-header) !important;
+    backdrop-filter: var(--ef-dash-blur-lg) !important;
+    -webkit-backdrop-filter: var(--ef-dash-blur-lg) !important;
+    border-bottom: var(--ef-dash-default-border) !important;
+    box-shadow: none !important;
+    color: var(--ef-dash-text) !important;
+    min-height: var(--ef-dash-appbar-height) !important;
+}
+
+.dashboard-appBar .MuiToolbar-root {
+    min-height: var(--ef-dash-appbar-height) !important;
+    padding-inline: 1em !important;
+}
+
+.dashboard-appBar .MuiTypography-root {
+    color: var(--ef-dash-text) !important;
+    font-weight: 500;
+}
+
+.dashboard-appBar .MuiIconButton-root {
+    color: var(--ef-dash-text) !important;
+    padding: 0.5em !important;
+    border-radius: var(--ef-dash-radius-small);
+    transition: background-color 0.125s, color 0.125s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dashboard-appBar .MuiIconButton-root:hover {
+        background-color: var(--ef-dash-text) !important;
+        color: var(--ef-dash-text-zero) !important;
+    }
+}
+
+.dashboard-appBar .MuiIconButton-root:active {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+/* ── 5. DRAWER ── */
+.dashboard-appBar ~ .MuiDrawer-root .MuiDrawer-paper,
+.MuiDrawer-root.MuiDrawer-docked .MuiDrawer-paper {
+    background-color: var(--ef-dash-drawer) !important;
+    background-image: none !important;
+    backdrop-filter: var(--ef-dash-blur-lg) !important;
+    -webkit-backdrop-filter: var(--ef-dash-blur-lg) !important;
+    border-right: var(--ef-dash-default-border) !important;
+    color: var(--ef-dash-text) !important;
+    width: var(--ef-dash-drawer-width) !important;
+}
+
+/* Drawer nav items */
+.MuiDrawer-paper .MuiList-root {
+    padding: 0.5em 0.375em !important;
+    gap: 0.125em;
+}
+
+.MuiDrawer-paper .MuiListItem-root {
+    border-radius: var(--ef-dash-radius-small);
+    margin: 0.125em 0.25em;
+    padding: 0;
+    transition: background-color 0.125s, color 0.125s;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    border-radius: var(--ef-dash-radius-small);
+    padding: 0.6em 1em !important;
+    gap: 0.75em;
+    color: var(--ef-dash-text) !important;
+    font-weight: 425;
+    font-size: 0.95rem;
+    transition: background-color 0.125s, color 0.125s;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    background-color: var(--ef-dash-accent) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected:hover {
+    background-color: var(--ef-dash-accent-hover) !important;
+}
+
+.MuiDrawer-paper .MuiListItemIcon-root {
+    color: var(--ef-dash-text-dim) !important;
+    min-width: 2.5em;
+    font-size: 1.25rem;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root {
+    color: var(--ef-dash-text-full) !important;
+}
+
+/* Drawer subheaders */
+.MuiDrawer-paper .MuiListSubheader-root {
+    color: var(--ef-dash-text-dim) !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-inline: 1em;
+    margin-top: 0.75em;
+}
+
+/* ── 6. MAIN CONTENT ── */
+main.content-primary {
+    padding-top: calc(var(--ef-dash-appbar-height) + 1.5em) !important;
+    padding-inline: 2em !important;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+@media (min-width: 900px) {
+    main.content-primary {
+        margin-left: var(--ef-dash-drawer-width);
+    }
+}
+
+/* Page titles */
+main.content-primary h1,
+main.content-primary h2,
+main.content-primary .MuiTypography-h4,
+main.content-primary .MuiTypography-h5,
+main.content-primary .MuiTypography-h6 {
+    color: var(--ef-dash-text-full) !important;
+    font-weight: 600;
+}
+
+main.content-primary .MuiTypography-body1,
+main.content-primary .MuiTypography-body2,
+main.content-primary .MuiTypography-caption {
+    color: var(--ef-dash-text) !important;
+}
+
+main.content-primary .MuiTypography-caption,
+main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
+    color: var(--ef-dash-text-dim) !important;
+}
+
+/* ── 7. BUTTONS ── */
+/* Contained primary (submit) */
+.MuiButton-containedPrimary,
+.MuiButton-contained.MuiButton-colorPrimary {
+    background: var(--ef-dash-btn-submit-bg) !important;
+    border: var(--ef-dash-border-width) solid var(--ef-dash-btn-submit-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: #fff !important;
+    font-weight: 500;
+    box-shadow: none !important;
+    transition: background 0.125s, transform 0.125s, filter 0.125s;
+}
+
+.MuiButton-containedPrimary:hover,
+.MuiButton-contained.MuiButton-colorPrimary:hover {
+    background: var(--ef-dash-btn-submit-border) !important;
+    filter: brightness(1.1);
+    transform: scale(1.02);
+}
+
+.MuiButton-containedPrimary:active,
+.MuiButton-contained.MuiButton-colorPrimary:active {
+    transform: scale(0.98);
+    filter: brightness(0.95);
+}
+
+/* Contained error (delete) */
+.MuiButton-containedError,
+.MuiButton-contained.MuiButton-colorError {
+    background: var(--ef-dash-btn-delete-bg) !important;
+    border: var(--ef-dash-border-width) solid var(--ef-dash-btn-delete-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+.MuiButton-containedError:hover,
+.MuiButton-contained.MuiButton-colorError:hover {
+    background: var(--ef-dash-btn-delete-border) !important;
+}
+
+/* Text buttons */
+.MuiButton-text {
+    color: var(--ef-dash-text) !important;
+    border-radius: var(--ef-dash-radius-small);
+    font-weight: 425;
+}
+
+.MuiButton-text.MuiButton-colorPrimary {
+    color: var(--ef-dash-accent) !important;
+}
+
+.MuiButton-text:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiButton-text:active {
+    background-color: var(--ef-dash-accent-semi) !important;
+}
+
+/* Outlined buttons */
+.MuiButton-outlined {
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: var(--ef-dash-text) !important;
+    background: transparent !important;
+}
+
+.MuiButton-outlined:hover {
+    border-color: var(--ef-dash-border-light) !important;
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+/* Inherit contained (secondary) */
+.MuiButton-containedInherit,
+.MuiButton-contained.MuiButton-colorInherit {
+    background: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+.MuiButton-containedInherit:hover {
+    background: var(--ef-dash-border) !important;
+}
+
+/* Button group (view toggles) */
+.MuiButtonGroup-contained {
+    background: var(--ef-dash-accent) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.MuiButtonGroup-contained .MuiButton-contained {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--ef-dash-text-zero) !important;
+}
+
+.MuiButtonGroup-contained .MuiButton-contained + .MuiButton-contained {
+    box-shadow: inset var(--ef-dash-border-width) 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.MuiButtonGroup-contained .MuiButton-contained:hover {
+    background: rgba(0, 0, 0, 0.12) !important;
+}
+
+.MuiButtonGroup-text {
+    background: var(--ef-dash-bg-darker) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    overflow: hidden;
+    border: var(--ef-dash-default-border);
+}
+
+.MuiButtonGroup-text .MuiButton-root {
+    border-radius: 0;
+    color: var(--ef-dash-text) !important;
+}
+
+.MuiButtonGroup-text .MuiButton-root:hover {
+    background: var(--ef-dash-accent-semi) !important;
+}
+
+/* ── 8. INPUTS & FORMS ── */
+/* Filled inputs */
+.MuiFilledInput-root {
+    background-color: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    transition: border-color 0.125s, box-shadow 0.125s;
+}
+
+.MuiFilledInput-root::before,
+.MuiFilledInput-root::after {
+    border-bottom: 0 !important;
+}
+
+.MuiFilledInput-root:hover {
+    background-color: var(--ef-dash-selector-bg) !important;
+    border-color: var(--ef-dash-text-dim) !important;
+}
+
+.MuiFilledInput-root.Mui-focused {
+    border-color: var(--ef-dash-highlight) !important;
+    box-shadow: 0 0 0 1px var(--ef-dash-highlight) !important;
+    background-color: var(--ef-dash-table-body) !important;
+}
+
+/* Outlined inputs */
+.MuiOutlinedInput-root {
+    border-radius: var(--ef-dash-radius-small) !important;
+}
+
+.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+    border-color: var(--ef-dash-border) !important;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: var(--ef-dash-text-dim) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: var(--ef-dash-highlight) !important;
+}
+
+/* Select / dropdown */
+.MuiSelect-select {
+    background-color: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: var(--ef-dash-text) !important;
+    padding: 0.5em 0.75em !important;
+}
+
+.MuiSelect-select:focus {
+    border-color: var(--ef-dash-highlight) !important;
+    box-shadow: 0 0 0 1px var(--ef-dash-highlight) !important;
+}
+
+/* Labels */
+.MuiInputLabel-root {
+    color: var(--ef-dash-text) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiFormHelperText-root {
+    color: var(--ef-dash-text-dim) !important;
+}
+
+/* Textarea */
+.MuiTextareaAutosize {
+    font-family: "Consolas", "Monaco", monospace !important;
+}
+
+/* ── 9. CHECKBOXES, RADIOS, SWITCHES ── */
+.MuiCheckbox-root.Mui-checked,
+.MuiRadio-root.Mui-checked,
+.MuiSwitch-switchBase.Mui-checked {
+    color: var(--ef-dash-checkbox-checked) !important;
+}
+
+.MuiCheckbox-root.Mui-checked:hover,
+.MuiRadio-root.Mui-checked:hover {
+    background-color: var(--ef-dash-accent-semi);
+}
+
+.MuiCheckbox-root,
+.MuiRadio-root {
+    border-radius: var(--ef-dash-radius-smaller);
+}
+
+.MuiSwitch-track {
+    background-color: var(--ef-dash-border) !important;
+    opacity: 1 !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: var(--ef-dash-accent) !important;
+    opacity: 0.5 !important;
+}
+
+/* ── 10. TABLES ── */
+.MuiTable-root {
+    border-radius: var(--ef-dash-radius-small) !important;
+    overflow: hidden;
+}
+
+.MuiPaper-root:has(> .MuiTable-root),
+.MuiPaper-root:has(.MuiTableContainer-root) {
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    box-shadow: none !important;
+    background: var(--ef-dash-table-body) !important;
+}
+
+.MuiTableHead-root .MuiTableCell-root {
+    background-color: var(--ef-dash-table-body) !important;
+    color: var(--ef-dash-text-full) !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: var(--ef-dash-border-width) solid var(--ef-dash-border) !important;
+    padding: 0.75em 1em !important;
+}
+
+.MuiTableBody-root .MuiTableRow-root {
+    transition: background-color 0.1s;
+}
+
+.MuiTableBody-root .MuiTableRow-root:nth-child(odd) {
+    background-color: rgba(17, 24, 39, 0.5) !important;
+}
+
+.MuiTableBody-root .MuiTableRow-root:nth-child(even) {
+    background-color: rgba(29, 38, 53, 0.5) !important;
+}
+
+.MuiTableBody-root .MuiTableRow-root:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
+}
+
+.MuiTableBody-root .MuiTableCell-root {
+    color: var(--ef-dash-text) !important;
+    border-bottom: var(--ef-dash-border-width) solid var(--ef-dash-divider) !important;
+    padding: 0.6em 1em !important;
+    font-size: 0.9rem;
+}
+
+/* ── 11. TABS ── */
+.MuiTabs-root {
+    background: transparent !important;
+    border-bottom: var(--ef-dash-default-border) !important;
+}
+
+.MuiTabs-indicator {
+    display: none !important;
+}
+
+.MuiTab-root {
+    border-radius: var(--ef-dash-radius-large) !important;
+    min-height: 40px;
+    min-width: 72px;
+    color: var(--ef-dash-text) !important;
+    font-weight: 425;
+    margin: 0.25em 0.25em;
+    transition: background-color 0.125s, color 0.125s;
+}
+
+.MuiTab-root:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiTab-root.Mui-selected {
+    background-color: var(--ef-dash-accent) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiTab-root.Mui-selected:hover {
+    background-color: var(--ef-dash-accent-hover) !important;
+}
+
+/* ── 12. CARDS & PAPER ── */
+.MuiCard-root,
+.MuiPaper-elevation1,
+.MuiPaper-elevation2,
+.MuiPaper-elevation4,
+.MuiPaper-elevation8,
+.MuiPaper-elevation12 {
+    background-color: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    box-shadow: var(--ef-dash-card-shadow) !important;
+}
+
+.MuiCard-root:hover {
+    border-color: var(--ef-dash-border-light) !important;
+}
+
+.MuiCardContent-root {
+    color: var(--ef-dash-text) !important;
+}
+
+/* ── 13. CHIPS ── */
+.MuiChip-root {
+    background-color: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    color: var(--ef-dash-text) !important;
+    font-size: 0.85rem;
+    font-weight: 425;
+}
+
+.MuiChip-root.MuiChip-clickable:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiChip-root.MuiChip-colorPrimary {
+    background-color: var(--ef-dash-accent) !important;
+    color: #fff !important;
+}
+
+.MuiChip-root.MuiChip-colorError {
+    background-color: var(--ef-dash-btn-delete-bg) !important;
+    color: #fff !important;
+}
+
+/* ── 14. ALERTS & BANNERS ── */
+.MuiAlert-root {
+    border-radius: var(--ef-dash-radius-large) !important;
+    border: var(--ef-dash-default-border) !important;
+    background-color: var(--ef-dash-selector-bg) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+.MuiAlert-root.MuiAlert-colorSuccess {
+    background-color: rgba(34, 197, 94, 0.15) !important;
+    border-color: rgba(34, 197, 94, 0.3) !important;
+    color: rgb(134, 239, 172) !important;
+}
+
+.MuiAlert-root.MuiAlert-colorWarning {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    color: rgb(253, 224, 71) !important;
+}
+
+.MuiAlert-root.MuiAlert-colorError {
+    background-color: rgba(220, 38, 38, 0.15) !important;
+    border-color: rgba(220, 38, 38, 0.3) !important;
+    color: rgb(252, 165, 165) !important;
+}
+
+.MuiAlert-root.MuiAlert-colorInfo {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+    color: rgb(147, 197, 253) !important;
+}
+
+/* ── 15. DIALOGS & MODALS ── */
+.MuiDialog-root .MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, 0.66) !important;
+}
+
+.MuiDialog-paper {
+    background-color: var(--ef-dash-drawer) !important;
+    backdrop-filter: var(--ef-dash-blur) !important;
+    -webkit-backdrop-filter: var(--ef-dash-blur) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    box-shadow: var(--ef-dash-card-shadow) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+.MuiDialog-paper .MuiDialogActions-root {
+    border-top: var(--ef-dash-default-border) !important;
+    padding: 0.75em 1em !important;
+}
+
+.MuiDialog-paper .MuiDialogContent-root {
+    color: var(--ef-dash-text) !important;
+    padding: 1em 1.5em !important;
+}
+
+.MuiDialog-paper .MuiDialogTitle-root {
+    color: var(--ef-dash-text-full) !important;
+    font-weight: 600;
+    padding: 1em 1.5em 0.5em !important;
+}
+
+/* ── 16. MENUS & POPOVERS ── */
+.MuiMenu-paper,
+.MuiPopover-paper {
+    background-color: var(--ef-dash-drawer) !important;
+    backdrop-filter: var(--ef-dash-blur) !important;
+    -webkit-backdrop-filter: var(--ef-dash-blur) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    box-shadow: var(--ef-dash-card-shadow) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+.MuiMenuItem-root {
+    border-radius: var(--ef-dash-radius-small) !important;
+    margin: 0.125em 0.25em;
+    padding: 0.5em 1em !important;
+    color: var(--ef-dash-text) !important;
+    font-size: 0.9rem;
+    transition: background-color 0.1s;
+}
+
+.MuiMenuItem-root:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background-color: var(--ef-dash-accent) !important;
+    color: #fff !important;
+}
+
+.MuiMenuItem-root.Mui-selected:hover {
+    background-color: var(--ef-dash-accent-hover) !important;
+}
+
+.MuiDivider-root {
+    border-color: var(--ef-dash-divider) !important;
+}
+
+/* ── 17. TOOLTIPS ── */
+.MuiTooltip-tooltip {
+    background-color: var(--ef-dash-drawer) !important;
+    backdrop-filter: var(--ef-dash-blur-sm) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-smaller) !important;
+    color: var(--ef-dash-text) !important;
+    font-size: 0.8rem;
+}
+
+/* ── 18. TOASTS / SNACKBARS ── */
+.MuiSnackbarContent-root {
+    background-color: var(--ef-dash-drawer) !important;
+    backdrop-filter: var(--ef-dash-blur) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: var(--ef-dash-text) !important;
+    box-shadow: var(--ef-dash-card-shadow) !important;
+}
+
+/* ── 19. PROGRESS & SPINNERS ── */
+.MuiLinearProgress-root {
+    background-color: var(--ef-dash-bg-darker) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    border: var(--ef-dash-default-border);
+    height: 0.35em;
+}
+
+.MuiLinearProgress-bar.MuiLinearProgress-barColorPrimary {
+    background-color: var(--ef-dash-accent) !important;
+    border-radius: 0 var(--ef-dash-radius-large) var(--ef-dash-radius-large) 0;
+}
+
+.MuiCircularProgress-root {
+    color: var(--ef-dash-accent) !important;
+}
+
+/* ── 20. AVATARS ── */
+.MuiAvatar-circular {
+    border: var(--ef-dash-default-border) !important;
+    background-color: var(--ef-dash-selector-bg) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+/* ── 21. ICON BUTTONS (general) ── */
+.MuiIconButton-root {
+    color: var(--ef-dash-text) !important;
+    border-radius: var(--ef-dash-radius-small);
+    transition: background-color 0.125s, color 0.125s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .MuiIconButton-root:hover:not(:disabled) {
+        background-color: var(--ef-dash-accent-semi) !important;
+        color: var(--ef-dash-text-full) !important;
+    }
+}
+
+.MuiIconButton-root:active:not(:disabled) {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-zero) !important;
+}
+
+/* ── 22. LEGACY DASHBOARD CLASSES ── */
+/* Section titles */
+.sectionTitle,
+.sectionTitleContainer {
+    color: var(--ef-dash-text-full) !important;
+    font-weight: 600;
+}
+
+.sectionTitleTextButton {
+    color: var(--ef-dash-text) !important;
+}
+
+.sectionTitleTextButton:hover {
+    background: transparent !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+/* Form containers */
+.formContainer {
+    color: var(--ef-dash-text);
+}
+
+.fieldDescription {
+    color: var(--ef-dash-text-dim) !important;
+    font-size: 0.85rem;
+}
+
+/* Buttons (legacy) */
+.button-submit {
+    background: var(--ef-dash-btn-submit-bg) !important;
+    border: var(--ef-dash-border-width) solid var(--ef-dash-btn-submit-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: #fff !important;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.button-submit:hover {
+    background: var(--ef-dash-btn-submit-border) !important;
+    filter: brightness(1.1);
+}
+
+.button-delete,
+#btnDeleteImage,
+#btnShutdown,
+.btnRevoke {
+    background: var(--ef-dash-btn-delete-bg) !important;
+    border: var(--ef-dash-border-width) solid var(--ef-dash-btn-delete-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: #fff !important;
+}
+
+.button-delete:hover {
+    background: var(--ef-dash-btn-delete-border) !important;
+}
+
+.emby-button.block,
+.button-alt,
+.raised {
+    background: var(--ef-dash-bg-lighter) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    color: var(--ef-dash-text-full) !important;
+    transition: all 0.125s;
+}
+
+.emby-button.block:hover,
+.button-alt:hover,
+.raised:hover {
+    filter: brightness(1.15);
+    border-color: var(--ef-dash-border-light);
+}
+
+/* ── 23. LIST ITEMS (user/library management) ── */
+.listItem {
+    border-radius: 0.7em !important;
+    padding: 0.5em 0.75em !important;
+    margin-bottom: 0.375em;
+    transition: background-color 0.1s;
+}
+
+.listItem:hover {
+    background: var(--ef-dash-accent-semi) !important;
+}
+
+.listItem:active {
+    background: var(--ef-dash-accent-semi) !important;
+    color: #fff;
+}
+
+.listItemName {
+    color: var(--ef-dash-text) !important;
+}
+
+.listItem .secondary {
+    color: var(--ef-dash-text-dim) !important;
+}
+
+.listItemIcon:not(.listItemIcon-transparent) {
+    background-color: var(--ef-dash-bg-lighter) !important;
+    color: var(--ef-dash-text) !important;
+    border-radius: var(--ef-dash-radius-small);
+}
+
+.listItemImage {
+    border-radius: var(--ef-dash-radius-small) !important;
+    border: var(--ef-dash-default-border);
+}
+
+/* ── 24. INPUTS (legacy) ── */
+.emby-input,
+.emby-select,
+.emby-select-withcolor,
+.emby-textarea {
+    background-color: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-lighter-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    padding: 0.5em !important;
+    color: var(--ef-dash-text) !important;
+    transition: border-color 0.125s;
+}
+
+.emby-input:focus,
+.emby-select:focus,
+.emby-select-withcolor:focus,
+.emby-textarea:focus {
+    border-color: var(--ef-dash-highlight) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 1px var(--ef-dash-highlight) !important;
+}
+
+.emby-input:hover:not(:focus),
+.emby-select:hover:not(:focus),
+.emby-textarea:hover:not(:focus) {
+    border-color: var(--ef-dash-text-dim) !important;
+}
+
+.emby-select-withcolor > option {
+    background-color: var(--ef-dash-selector-bg) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+.selectLabel,
+.inputLabelUnfocused {
+    color: var(--ef-dash-text) !important;
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
+    color: var(--ef-dash-text-full) !important;
+}
+
+/* ── 25. CHECKBOXES (legacy) ── */
+.checkboxOutline {
+    border-radius: var(--ef-dash-radius-smaller) !important;
+    border: solid var(--ef-dash-border) var(--ef-dash-border-width) !important;
+    background-color: var(--ef-dash-selector-bg) !important;
+    transition: all 0.125s;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    background: var(--ef-dash-checkbox-checked) !important;
+    border-color: var(--ef-dash-border-light) !important;
+}
+
+.emby-checkbox:focus + span + .checkboxOutline {
+    border-color: var(--ef-dash-highlight) !important;
+    box-shadow: 0 0 0 1px var(--ef-dash-highlight) !important;
+}
+
+/* ── 26. SLIDERS ── */
+input[type="range"].mdl-slider {
+    -webkit-appearance: none;
+    background: transparent;
+}
+
+input[type="range"].mdl-slider::-webkit-slider-runnable-track {
+    height: 0.4em;
+    border-radius: 0.4em;
+    background: var(--ef-dash-border);
+}
+
+input[type="range"].mdl-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background: var(--ef-dash-accent);
+    margin-top: -0.2em;
+    border: 2px solid var(--ef-dash-border-light);
+    box-shadow: var(--ef-dash-shadow);
+}
+
+/* ── 27. PROGRESS (legacy) ── */
+progress,
+::-webkit-progress-bar {
+    background: var(--ef-dash-bg-darker) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small);
+    overflow: hidden;
+}
+
+::-webkit-progress-value {
+    background: var(--ef-dash-accent) !important;
+}
+
+::-moz-progress-bar {
+    background: var(--ef-dash-accent) !important;
+}
+
+/* ── 28. DIALOGS (legacy) ── */
+.dialog {
+    background-color: var(--ef-dash-drawer) !important;
+    backdrop-filter: var(--ef-dash-blur) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+.dialogBackdropOpened {
+    opacity: 0.66;
+}
+
+.formDialogHeader,
+.formDialogFooter {
+    background-color: var(--ef-dash-header) !important;
+    backdrop-filter: var(--ef-dash-blur) !important;
+    border-radius: 0 !important;
+}
+
+.formDialogHeader {
+    border-bottom: var(--ef-dash-default-border);
+}
+
+.formDialogFooter {
+    border-top: var(--ef-dash-default-border);
+}
+
+.formDialogHeaderTitle {
+    color: var(--ef-dash-text-full) !important;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ── 29. TOASTS (legacy) ── */
+.toast {
+    background: var(--ef-dash-header) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+    backdrop-filter: var(--ef-dash-blur) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+/* ── 30. SEARCH ── */
+.searchfields-txtSearch {
+    background-color: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: 4em !important;
+    padding: 0.6em 1.5em !important;
+    color: var(--ef-dash-text) !important;
+}
+
+.searchfields-txtSearch:focus {
+    border-color: var(--ef-dash-highlight) !important;
+    outline: none !important;
+}
+
+.searchfields-icon {
+    color: var(--ef-dash-text-dim) !important;
+}
+
+/* ── 31. INFO BANNERS ── */
+.infoBanner {
+    background-color: var(--ef-dash-header) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    backdrop-filter: var(--ef-dash-blur) !important;
+    color: var(--ef-dash-text) !important;
+}
+
+/* ── 32. FIELDSETS & GROUPS ── */
+fieldset {
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-small) !important;
+}
+
+fieldset legend {
+    color: var(--ef-dash-text-dim) !important;
+    font-size: 0.85rem;
+    padding-inline: 0.5em;
+}
+
+/* ── 33. COLLAPSIBLES ── */
+.collapseContent {
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+}
+
+.emby-collapsible-button {
+    color: var(--ef-dash-text) !important;
+    border-radius: var(--ef-dash-radius-small);
+    transition: background-color 0.125s;
+}
+
+.emby-collapsible-button:hover {
+    background-color: var(--ef-dash-accent-semi) !important;
+    color: var(--ef-dash-text-full) !important;
+}
+
+/* ── 34. FOCUS VISIBLE ── */
+.Mui-focusVisible,
+:focus-visible {
+    outline: var(--ef-dash-border-double) solid var(--ef-dash-highlight) !important;
+    outline-offset: 2px;
+}
+
+/* ── 35. SCROLLBAR ── */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ef-dash-bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ef-dash-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ef-dash-text-dim);
+}
+
+/* ── 36. SERVER INFO / DASHBOARD WIDGETS ── */
+.serverInfo {
+    background: var(--ef-dash-selector-bg) !important;
+    border: var(--ef-dash-default-border) !important;
+    border-radius: var(--ef-dash-radius-large) !important;
+    padding: 1.5em !important;
+    color: var(--ef-dash-text) !important;
+}
+
+/* ── 37. DASHBOARD FOOTER ── */
+.dashboardFooter {
+    color: var(--ef-dash-text-dim) !important;
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 2em 0;
+}
+
+/* ── 38. LIGHT THEME OVERRIDES ── */
+:root[data-theme="light"] {
+    --ef-dash-bg-darker: #f2f2f2;
+    --ef-dash-bg-lighter: #eeeeee;
+    --ef-dash-bg-gradient: linear-gradient(0deg, #f2f2f2 35%, #eeeeee);
+    --ef-dash-header: rgba(238, 238, 238, 0.8);
+    --ef-dash-drawer: rgba(238, 238, 238, 0.9);
+    --ef-dash-border: #b1b1b1;
+    --ef-dash-border-dark: #cacaca;
+    --ef-dash-border-light: rgba(0, 0, 0, 0.2);
+    --ef-dash-text: hsl(0, 0%, 13%);
+    --ef-dash-text-dim: hsl(0, 0%, 35%);
+    --ef-dash-text-full: #000;
+    --ef-dash-text-zero: #fff;
+    --ef-dash-accent: hsl(246, 77%, 57%);
+    --ef-dash-accent-hover: hsl(244, 92%, 64%);
+    --ef-dash-selector-bg: #ffffff;
+    --ef-dash-selector-bg-alpha: rgba(228, 228, 228, 0.5);
+    --ef-dash-table-body: #fff;
+    --ef-dash-divider: rgba(0, 0, 0, 0.05);
+    --ef-dash-shadow: 0.1em 0.1em 0.15em hsla(0, 0%, 0%, 0);
+    --ef-dash-card-shadow: 0 1px 6px 0px hsl(0, 0%, 85%);
+
+    --jf-palette-background-defaultChannel: 242 242 242;
+    --jf-palette-background-paperChannel: 255 255 255;
+    --jf-palette-text-primaryChannel: 33 33 33;
+    --jf-palette-text-secondaryChannel: 89 89 89;
+    --jf-palette-primary-mainChannel: 78 61 230;
+    --jf-palette-primary-lightChannel: 103 80 235;
+    --jf-palette-dividerChannel: 0 0 0;
+}
+
+:root[data-theme="light"] .MuiTableBody-root .MuiTableRow-root:nth-child(odd) {
+    background-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+:root[data-theme="light"] .MuiTableBody-root .MuiTableRow-root:nth-child(even) {
+    background-color: transparent !important;
+}
