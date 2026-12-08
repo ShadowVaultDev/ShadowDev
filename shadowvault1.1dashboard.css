@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════
- * ElegantFin Dashboard Theme — Jellyfin 12.4
+ * ElegantFin Dashboard Theme — Jellyfin 12.4 (corrected)
  * Inject via: JS Injector plugin → target "#/dashboard*"
  * Or: server-side <link> injection in jellyfin-web/index.html
  * License: GPL-2.0
@@ -7,7 +7,7 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
-/* ── 1. TOKENS (dashboard-scoped) ── */
+/* ── 1. TOKENS ── */
 :root {
     --ef-dash-bg-darker: #111827;
     --ef-dash-bg-lighter: #1d2635;
@@ -59,7 +59,7 @@
     --ef-dash-drawer-width: 240px;
 }
 
-/* ── 2. MUI PALETTE BRIDGE (dashboard) ── */
+/* ── 2. MUI PALETTE BRIDGE ── */
 :root[data-theme] {
     --jf-palette-background-default: var(--ef-dash-bg-darker);
     --jf-palette-background-defaultChannel: 17 24 39;
@@ -131,9 +131,11 @@ a:hover {
     color: var(--ef-dash-accent-hover);
 }
 
-/* ── 4. APP BAR ── */
-.dashboard-appBar,
-.dashboard-appBar .MuiAppBar-root {
+/* ── 4. APP BAR ──
+ * .dashboard-appBar IS the <header class="MuiAppBar-root ..."> element.
+ * It is NOT a parent of another .MuiAppBar-root.
+ */
+.dashboard-appBar {
     background: var(--ef-dash-header) !important;
     backdrop-filter: var(--ef-dash-blur-lg) !important;
     -webkit-backdrop-filter: var(--ef-dash-blur-lg) !important;
@@ -143,7 +145,7 @@ a:hover {
     min-height: var(--ef-dash-appbar-height) !important;
 }
 
-.dashboard-appBar .MuiToolbar-root {
+.dashboard-appBar > .MuiToolbar-root {
     min-height: var(--ef-dash-appbar-height) !important;
     padding-inline: 1em !important;
 }
@@ -153,7 +155,7 @@ a:hover {
     font-weight: 500;
 }
 
-.dashboard-appBar .MuiIconButton-root {
+.dashboard-appBar .MuiButtonBase-root.MuiIconButton-root {
     color: var(--ef-dash-text) !important;
     padding: 0.5em !important;
     border-radius: var(--ef-dash-radius-small);
@@ -161,20 +163,22 @@ a:hover {
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .dashboard-appBar .MuiIconButton-root:hover {
+    .dashboard-appBar .MuiButtonBase-root.MuiIconButton-root:hover {
         background-color: var(--ef-dash-text) !important;
         color: var(--ef-dash-text-zero) !important;
     }
 }
 
-.dashboard-appBar .MuiIconButton-root:active {
+.dashboard-appBar .MuiButtonBase-root.MuiIconButton-root:active {
     background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-/* ── 5. DRAWER ── */
-.dashboard-appBar ~ .MuiDrawer-root .MuiDrawer-paper,
-.MuiDrawer-root.MuiDrawer-docked .MuiDrawer-paper {
+/* ── 5. DRAWER ──
+ * The <nav class="MuiDrawer-root"> is a sibling of <header>, not a child.
+ * No need for ~ combinator — this CSS only loads on dashboard.
+ */
+.MuiDrawer-root .MuiDrawer-paper {
     background-color: var(--ef-dash-drawer) !important;
     background-image: none !important;
     backdrop-filter: var(--ef-dash-blur-lg) !important;
@@ -197,7 +201,7 @@ a:hover {
     transition: background-color 0.125s, color 0.125s;
 }
 
-.MuiDrawer-paper .MuiListItemButton-root {
+.MuiDrawer-paper .MuiButtonBase-root.MuiListItemButton-root {
     border-radius: var(--ef-dash-radius-small);
     padding: 0.6em 1em !important;
     gap: 0.75em;
@@ -207,17 +211,17 @@ a:hover {
     transition: background-color 0.125s, color 0.125s;
 }
 
-.MuiDrawer-paper .MuiListItemButton-root:hover {
+.MuiDrawer-paper .MuiButtonBase-root.MuiListItemButton-root:hover {
     background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+.MuiDrawer-paper .MuiButtonBase-root.MuiListItemButton-root.Mui-selected {
     background-color: var(--ef-dash-accent) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-.MuiDrawer-paper .MuiListItemButton-root.Mui-selected:hover {
+.MuiDrawer-paper .MuiButtonBase-root.MuiListItemButton-root.Mui-selected:hover {
     background-color: var(--ef-dash-accent-hover) !important;
 }
 
@@ -227,7 +231,7 @@ a:hover {
     font-size: 1.25rem;
 }
 
-.MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root {
+.MuiDrawer-paper .MuiButtonBase-root.MuiListItemButton-root.Mui-selected .MuiListItemIcon-root {
     color: var(--ef-dash-text-full) !important;
 }
 
@@ -259,28 +263,30 @@ main.content-primary {
 /* Page titles */
 main.content-primary h1,
 main.content-primary h2,
-main.content-primary .MuiTypography-h4,
-main.content-primary .MuiTypography-h5,
-main.content-primary .MuiTypography-h6 {
+main.content-primary .MuiTypography-root.MuiTypography-h4,
+main.content-primary .MuiTypography-root.MuiTypography-h5,
+main.content-primary .MuiTypography-root.MuiTypography-h6 {
     color: var(--ef-dash-text-full) !important;
     font-weight: 600;
 }
 
-main.content-primary .MuiTypography-body1,
-main.content-primary .MuiTypography-body2,
-main.content-primary .MuiTypography-caption {
+main.content-primary .MuiTypography-root.MuiTypography-body1,
+main.content-primary .MuiTypography-root.MuiTypography-body2 {
     color: var(--ef-dash-text) !important;
 }
 
-main.content-primary .MuiTypography-caption,
-main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
+main.content-primary .MuiTypography-root.MuiTypography-caption,
+main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-colorTextSecondary {
     color: var(--ef-dash-text-dim) !important;
 }
 
-/* ── 7. BUTTONS ── */
+/* ── 7. BUTTONS ──
+ * MUI Button DOM: <button class="MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-colorPrimary css-xxx">
+ * Two-class selectors (0,2,0) beat emotion's .css-xxx (0,1,0).
+ */
+
 /* Contained primary (submit) */
-.MuiButton-containedPrimary,
-.MuiButton-contained.MuiButton-colorPrimary {
+.MuiButton-root.MuiButton-containedPrimary {
     background: var(--ef-dash-btn-submit-bg) !important;
     border: var(--ef-dash-border-width) solid var(--ef-dash-btn-submit-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
@@ -290,22 +296,19 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     transition: background 0.125s, transform 0.125s, filter 0.125s;
 }
 
-.MuiButton-containedPrimary:hover,
-.MuiButton-contained.MuiButton-colorPrimary:hover {
+.MuiButton-root.MuiButton-containedPrimary:hover {
     background: var(--ef-dash-btn-submit-border) !important;
     filter: brightness(1.1);
     transform: scale(1.02);
 }
 
-.MuiButton-containedPrimary:active,
-.MuiButton-contained.MuiButton-colorPrimary:active {
+.MuiButton-root.MuiButton-containedPrimary:active {
     transform: scale(0.98);
     filter: brightness(0.95);
 }
 
 /* Contained error (delete) */
-.MuiButton-containedError,
-.MuiButton-contained.MuiButton-colorError {
+.MuiButton-root.MuiButton-containedError {
     background: var(--ef-dash-btn-delete-bg) !important;
     border: var(--ef-dash-border-width) solid var(--ef-dash-btn-delete-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
@@ -313,136 +316,135 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     box-shadow: none !important;
 }
 
-.MuiButton-containedError:hover,
-.MuiButton-contained.MuiButton-colorError:hover {
+.MuiButton-root.MuiButton-containedError:hover {
     background: var(--ef-dash-btn-delete-border) !important;
 }
 
 /* Text buttons */
-.MuiButton-text {
+.MuiButton-root.MuiButton-text {
     color: var(--ef-dash-text) !important;
     border-radius: var(--ef-dash-radius-small);
     font-weight: 425;
 }
 
-.MuiButton-text.MuiButton-colorPrimary {
+.MuiButton-root.MuiButton-text.MuiButton-colorPrimary {
     color: var(--ef-dash-accent) !important;
 }
 
-.MuiButton-text:hover {
+.MuiButton-root.MuiButton-text:hover {
     background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-.MuiButton-text:active {
+.MuiButton-root.MuiButton-text:active {
     background-color: var(--ef-dash-accent-semi) !important;
 }
 
 /* Outlined buttons */
-.MuiButton-outlined {
+.MuiButton-root.MuiButton-outlined {
     border: var(--ef-dash-default-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
     color: var(--ef-dash-text) !important;
     background: transparent !important;
 }
 
-.MuiButton-outlined:hover {
+.MuiButton-root.MuiButton-outlined:hover {
     border-color: var(--ef-dash-border-light) !important;
     background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
 /* Inherit contained (secondary) */
-.MuiButton-containedInherit,
-.MuiButton-contained.MuiButton-colorInherit {
+.MuiButton-root.MuiButton-containedInherit {
     background: var(--ef-dash-selector-bg) !important;
     border: var(--ef-dash-default-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
     color: var(--ef-dash-text) !important;
 }
 
-.MuiButton-containedInherit:hover {
+.MuiButton-root.MuiButton-containedInherit:hover {
     background: var(--ef-dash-border) !important;
 }
 
-/* Button group (view toggles) */
-.MuiButtonGroup-contained {
+/* Button group */
+.MuiButtonGroup-root.MuiButtonGroup-contained {
     background: var(--ef-dash-accent) !important;
     border-radius: var(--ef-dash-radius-large) !important;
     overflow: hidden;
     box-shadow: none !important;
 }
 
-.MuiButtonGroup-contained .MuiButton-contained {
+.MuiButtonGroup-root.MuiButtonGroup-contained .MuiButton-root.MuiButton-contained {
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     color: var(--ef-dash-text-zero) !important;
 }
 
-.MuiButtonGroup-contained .MuiButton-contained + .MuiButton-contained {
+.MuiButtonGroup-root.MuiButtonGroup-contained .MuiButton-root.MuiButton-contained + .MuiButton-root.MuiButton-contained {
     box-shadow: inset var(--ef-dash-border-width) 0 0 rgba(0, 0, 0, 0.2);
 }
 
-.MuiButtonGroup-contained .MuiButton-contained:hover {
+.MuiButtonGroup-root.MuiButtonGroup-contained .MuiButton-root.MuiButton-contained:hover {
     background: rgba(0, 0, 0, 0.12) !important;
 }
 
-.MuiButtonGroup-text {
+.MuiButtonGroup-root.MuiButtonGroup-text {
     background: var(--ef-dash-bg-darker) !important;
     border-radius: var(--ef-dash-radius-large) !important;
     overflow: hidden;
     border: var(--ef-dash-default-border);
 }
 
-.MuiButtonGroup-text .MuiButton-root {
+.MuiButtonGroup-root.MuiButtonGroup-text .MuiButton-root {
     border-radius: 0;
     color: var(--ef-dash-text) !important;
 }
 
-.MuiButtonGroup-text .MuiButton-root:hover {
+.MuiButtonGroup-root.MuiButtonGroup-text .MuiButton-root:hover {
     background: var(--ef-dash-accent-semi) !important;
 }
 
 /* ── 8. INPUTS & FORMS ── */
+
 /* Filled inputs */
-.MuiFilledInput-root {
+.MuiInputBase-root.MuiFilledInput-root {
     background-color: var(--ef-dash-selector-bg) !important;
     border: var(--ef-dash-default-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
     transition: border-color 0.125s, box-shadow 0.125s;
 }
 
-.MuiFilledInput-root::before,
-.MuiFilledInput-root::after {
+.MuiInputBase-root.MuiFilledInput-root::before,
+.MuiInputBase-root.MuiFilledInput-root::after {
     border-bottom: 0 !important;
 }
 
-.MuiFilledInput-root:hover {
+.MuiInputBase-root.MuiFilledInput-root:hover {
     background-color: var(--ef-dash-selector-bg) !important;
     border-color: var(--ef-dash-text-dim) !important;
 }
 
-.MuiFilledInput-root.Mui-focused {
+.MuiInputBase-root.MuiFilledInput-root.Mui-focused {
     border-color: var(--ef-dash-highlight) !important;
     box-shadow: 0 0 0 1px var(--ef-dash-highlight) !important;
     background-color: var(--ef-dash-table-body) !important;
 }
 
 /* Outlined inputs */
-.MuiOutlinedInput-root {
+.MuiInputBase-root.MuiOutlinedInput-root {
     border-radius: var(--ef-dash-radius-small) !important;
 }
 
-.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+.MuiInputBase-root.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
     border-color: var(--ef-dash-border) !important;
 }
 
-.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+.MuiInputBase-root.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
     border-color: var(--ef-dash-text-dim) !important;
 }
 
-.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+.MuiInputBase-root.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
     border-color: var(--ef-dash-highlight) !important;
 }
 
@@ -461,11 +463,11 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
 }
 
 /* Labels */
-.MuiInputLabel-root {
+.MuiFormLabel-root.MuiInputLabel-root {
     color: var(--ef-dash-text) !important;
 }
 
-.MuiInputLabel-root.Mui-focused {
+.MuiFormLabel-root.MuiInputLabel-root.Mui-focused {
     color: var(--ef-dash-text-full) !important;
 }
 
@@ -479,44 +481,46 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
 }
 
 /* ── 9. CHECKBOXES, RADIOS, SWITCHES ── */
-.MuiCheckbox-root.Mui-checked,
-.MuiRadio-root.Mui-checked,
-.MuiSwitch-switchBase.Mui-checked {
+.MuiButtonBase-root.MuiCheckbox-root.Mui-checked,
+.MuiButtonBase-root.MuiRadio-root.Mui-checked,
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked {
     color: var(--ef-dash-checkbox-checked) !important;
 }
 
-.MuiCheckbox-root.Mui-checked:hover,
-.MuiRadio-root.Mui-checked:hover {
+.MuiButtonBase-root.MuiCheckbox-root.Mui-checked:hover,
+.MuiButtonBase-root.MuiRadio-root.Mui-checked:hover {
     background-color: var(--ef-dash-accent-semi);
 }
 
-.MuiCheckbox-root,
-.MuiRadio-root {
+.MuiButtonBase-root.MuiCheckbox-root,
+.MuiButtonBase-root.MuiRadio-root {
     border-radius: var(--ef-dash-radius-smaller);
 }
 
-.MuiSwitch-track {
+.MuiSwitch-root .MuiSwitch-track {
     background-color: var(--ef-dash-border) !important;
     opacity: 1 !important;
 }
 
-.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
     background-color: var(--ef-dash-accent) !important;
     opacity: 0.5 !important;
 }
 
-/* ── 10. TABLES ── */
-.MuiTable-root {
-    border-radius: var(--ef-dash-radius-small) !important;
-    overflow: hidden;
-}
-
-.MuiPaper-root:has(> .MuiTable-root),
-.MuiPaper-root:has(.MuiTableContainer-root) {
+/* ── 10. TABLES ──
+ * Table is wrapped: <div class="MuiPaper-root"><div class="MuiTableContainer-root"><table class="MuiTable-root">
+ * Use :has() without child combinator.
+ */
+.MuiPaper-root:has(.MuiTable-root) {
     border: var(--ef-dash-default-border) !important;
     border-radius: var(--ef-dash-radius-small) !important;
     box-shadow: none !important;
     background: var(--ef-dash-table-body) !important;
+    overflow: hidden;
+}
+
+.MuiTable-root {
+    border-radius: var(--ef-dash-radius-small) !important;
 }
 
 .MuiTableHead-root .MuiTableCell-root {
@@ -563,7 +567,7 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     display: none !important;
 }
 
-.MuiTab-root {
+.MuiButtonBase-root.MuiTab-root {
     border-radius: var(--ef-dash-radius-large) !important;
     min-height: 40px;
     min-width: 72px;
@@ -573,27 +577,27 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     transition: background-color 0.125s, color 0.125s;
 }
 
-.MuiTab-root:hover {
+.MuiButtonBase-root.MuiTab-root:hover {
     background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-.MuiTab-root.Mui-selected {
+.MuiButtonBase-root.MuiTab-root.Mui-selected {
     background-color: var(--ef-dash-accent) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-.MuiTab-root.Mui-selected:hover {
+.MuiButtonBase-root.MuiTab-root.Mui-selected:hover {
     background-color: var(--ef-dash-accent-hover) !important;
 }
 
 /* ── 12. CARDS & PAPER ── */
 .MuiCard-root,
-.MuiPaper-elevation1,
-.MuiPaper-elevation2,
-.MuiPaper-elevation4,
-.MuiPaper-elevation8,
-.MuiPaper-elevation12 {
+.MuiPaper-root.MuiPaper-elevation1,
+.MuiPaper-root.MuiPaper-elevation2,
+.MuiPaper-root.MuiPaper-elevation4,
+.MuiPaper-root.MuiPaper-elevation8,
+.MuiPaper-root.MuiPaper-elevation12 {
     background-color: var(--ef-dash-selector-bg) !important;
     border: var(--ef-dash-default-border) !important;
     border-radius: var(--ef-dash-radius-large) !important;
@@ -665,8 +669,10 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     color: rgb(147, 197, 253) !important;
 }
 
-/* ── 15. DIALOGS & MODALS ── */
-.MuiDialog-root .MuiBackdrop-root {
+/* ── 15. DIALOGS & MODALS ──
+ * MUI Backdrop is portaled to <body> — it is NOT a child of .MuiDialog-root.
+ */
+.MuiBackdrop-root {
     background-color: rgba(0, 0, 0, 0.66) !important;
 }
 
@@ -697,7 +703,7 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
 }
 
 /* ── 16. MENUS & POPOVERS ── */
-.MuiMenu-paper,
+.MuiPopover-paper.MuiMenu-paper,
 .MuiPopover-paper {
     background-color: var(--ef-dash-drawer) !important;
     backdrop-filter: var(--ef-dash-blur) !important;
@@ -708,7 +714,7 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     color: var(--ef-dash-text) !important;
 }
 
-.MuiMenuItem-root {
+.MuiButtonBase-root.MuiMenuItem-root {
     border-radius: var(--ef-dash-radius-small) !important;
     margin: 0.125em 0.25em;
     padding: 0.5em 1em !important;
@@ -717,17 +723,17 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     transition: background-color 0.1s;
 }
 
-.MuiMenuItem-root:hover {
+.MuiButtonBase-root.MuiMenuItem-root:hover {
     background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-full) !important;
 }
 
-.MuiMenuItem-root.Mui-selected {
+.MuiButtonBase-root.MuiMenuItem-root.Mui-selected {
     background-color: var(--ef-dash-accent) !important;
     color: #fff !important;
 }
 
-.MuiMenuItem-root.Mui-selected:hover {
+.MuiButtonBase-root.MuiMenuItem-root.Mui-selected:hover {
     background-color: var(--ef-dash-accent-hover) !important;
 }
 
@@ -763,7 +769,7 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     height: 0.35em;
 }
 
-.MuiLinearProgress-bar.MuiLinearProgress-barColorPrimary {
+.MuiLinearProgress-root .MuiLinearProgress-bar {
     background-color: var(--ef-dash-accent) !important;
     border-radius: 0 var(--ef-dash-radius-large) var(--ef-dash-radius-large) 0;
 }
@@ -773,33 +779,32 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
 }
 
 /* ── 20. AVATARS ── */
-.MuiAvatar-circular {
+.MuiAvatar-root.MuiAvatar-circular {
     border: var(--ef-dash-default-border) !important;
     background-color: var(--ef-dash-selector-bg) !important;
     color: var(--ef-dash-text) !important;
 }
 
 /* ── 21. ICON BUTTONS (general) ── */
-.MuiIconButton-root {
+.MuiButtonBase-root.MuiIconButton-root {
     color: var(--ef-dash-text) !important;
     border-radius: var(--ef-dash-radius-small);
     transition: background-color 0.125s, color 0.125s;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .MuiIconButton-root:hover:not(:disabled) {
+    .MuiButtonBase-root.MuiIconButton-root:hover:not(:disabled) {
         background-color: var(--ef-dash-accent-semi) !important;
         color: var(--ef-dash-text-full) !important;
     }
 }
 
-.MuiIconButton-root:active:not(:disabled) {
+.MuiButtonBase-root.MuiIconButton-root:active:not(:disabled) {
     background-color: var(--ef-dash-accent-semi) !important;
     color: var(--ef-dash-text-zero) !important;
 }
 
 /* ── 22. LEGACY DASHBOARD CLASSES ── */
-/* Section titles */
 .sectionTitle,
 .sectionTitleContainer {
     color: var(--ef-dash-text-full) !important;
@@ -815,7 +820,6 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     color: var(--ef-dash-text-full) !important;
 }
 
-/* Form containers */
 .formContainer {
     color: var(--ef-dash-text);
 }
@@ -871,7 +875,7 @@ main.content-primary .MuiTypography-body2.MuiTypography-colorTextSecondary {
     border-color: var(--ef-dash-border-light);
 }
 
-/* ── 23. LIST ITEMS (user/library management) ── */
+/* ── 23. LIST ITEMS ── */
 .listItem {
     border-radius: 0.7em !important;
     padding: 0.5em 0.75em !important;
@@ -1134,7 +1138,7 @@ fieldset legend {
     background: var(--ef-dash-text-dim);
 }
 
-/* ── 36. SERVER INFO / DASHBOARD WIDGETS ── */
+/* ── 36. SERVER INFO / WIDGETS ── */
 .serverInfo {
     background: var(--ef-dash-selector-bg) !important;
     border: var(--ef-dash-default-border) !important;
@@ -1189,4 +1193,4 @@ fieldset legend {
 
 :root[data-theme="light"] .MuiTableBody-root .MuiTableRow-root:nth-child(even) {
     background-color: transparent !important;
-}
+}   
