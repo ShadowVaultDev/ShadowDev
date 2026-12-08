@@ -456,6 +456,15 @@ main.content-primary .MuiTypography-root.MuiTypography-body2.MuiTypography-color
 .MuiButtonBase-root.MuiMenuItem-root.Mui-selected:hover {
     background-color: var(--ef-dash-accent-hover) !important;
 }   
+.MuiPopover-paper .MuiList-root.MuiList-root {
+    padding: 0.625em !important;
+}
+
+.MuiPopover-paper .MuiList-root.MuiList-root .MuiButtonBase-root.MuiMenuItem-root {
+    padding: 0.875em 1.25em !important;
+    min-height: 3.5em !important;
+    margin: 0.25em 0.375em !important;
+}
 
 /* ── 9. CHECKBOXES, RADIOS, SWITCHES ── */
 .MuiButtonBase-root.MuiCheckbox-root.Mui-checked,
